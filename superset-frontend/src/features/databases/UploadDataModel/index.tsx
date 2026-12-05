@@ -22,7 +22,6 @@ import {
   useMemo,
   useState,
   ReactNode,
-  FC,
 } from 'react';
 
 import { t } from '@apache-superset/core/translation';
@@ -172,6 +171,18 @@ const extensionsToLabel: Record<UploadType, string> = {
   excel: 'Excel',
   columnar: 'Columnar',
 };
+
+const uploadTitles: Record<UploadType, string> = {
+  csv: t('CSV upload'),
+  excel: t('Excel upload'),
+  columnar: t('Columnar upload'),
+};
+
+// Module scope keeps the component identity across renders; defining it inside
+// the modal would remount the title on every render.
+const UploadTitle = ({ type }: { type: UploadType }) => (
+  <ModalTitleWithIcon title={uploadTitles[type] || t('Upload')} />
+);
 
 export const validateUploadFileExtension = (
   file: UploadFile<any>,
@@ -584,17 +595,6 @@ const UploadDataModal: FunctionComponent<UploadDataModalProps> = ({
     return Promise.resolve();
   };
 
-  const uploadTitles = {
-    csv: t('CSV upload'),
-    excel: t('Excel upload'),
-    columnar: t('Columnar upload'),
-  };
-
-  const UploadTitle: FC = () => {
-    const title = uploadTitles[type] || t('Upload');
-    return <ModalTitleWithIcon title={title} />;
-  };
-
   return (
     <Modal
       css={(theme: SupersetTheme) => [
@@ -611,7 +611,7 @@ const UploadDataModal: FunctionComponent<UploadDataModalProps> = ({
       primaryButtonName={t('Upload')}
       centered
       show={show}
-      title={<UploadTitle />}
+      title={<UploadTitle type={type} />}
     >
       <Form
         form={form}
