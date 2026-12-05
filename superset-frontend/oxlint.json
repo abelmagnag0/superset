@@ -173,10 +173,13 @@
       "error",
       { "button": true, "submit": true, "reset": false }
     ],
-    // TODO: Graduate to "error" after cleanup pass — ~150 violations
-    // across the codebase require hoisting nested component definitions
-    // out of their parent render functions.
-    "react/no-unstable-nested-components": "warn",
+    // Render functions passed as props (`Cell`, `optionRender`) are invoked
+    // by their consumer rather than mounted as components, so they are not
+    // nested components. `allowAsProps` is needed because oxlint has no
+    // per-prop opt-out: `TableCollection` builds antd's `render` by calling
+    // `Cell({ value, row, column })`, and rc-select calls `optionRender`.
+    // Genuine render-body definitions are still reported; none remain.
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
 
     // === React Hooks rules ===
     // TODO: Fix conditional hook usage and anonymous component issues
