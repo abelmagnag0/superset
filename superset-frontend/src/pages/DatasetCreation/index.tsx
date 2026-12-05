@@ -139,12 +139,10 @@ export default function AddDataset() {
 
   return (
     <DatasetLayout
-      header={HeaderComponent()}
-      leftPanel={editPageIsVisible ? null : LeftPanelComponent()}
-      datasetPanel={
-        editPageIsVisible ? EditPageComponent() : DatasetPanelComponent()
-      }
-      footer={FooterComponent()}
+      header={renderHeader()}
+      leftPanel={editPageIsVisible ? null : renderLeftPanel()}
+      datasetPanel={editPageIsVisible ? renderEditPage() : renderDatasetPanel()}
+      footer={renderFooter()}
     />
   );
 }
