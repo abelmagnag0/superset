@@ -715,7 +715,7 @@ export const ControlPanelsContainer = (props: ControlPanelsContainerProps) => {
       sectionHasHadNoErrors.current[sectionId] = true;
     }
 
-    const PanelHeader = () => (
+    const renderPanelHeader = () => (
       <span data-test="collapsible-control-panel-header">
         <span
           css={(theme: SupersetTheme) => css`
@@ -851,7 +851,7 @@ export const ControlPanelsContainer = (props: ControlPanelsContainerProps) => {
 
     return {
       key: String(section.label),
-      label: <PanelHeader />,
+      label: renderPanelHeader(),
       children: PanelChildren,
       className: section.label ? '' : 'hidden-collapse-header',
       style: { display: isVisible ? 'block' : 'none' },

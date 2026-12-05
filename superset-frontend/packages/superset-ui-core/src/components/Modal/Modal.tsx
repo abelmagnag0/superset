@@ -24,6 +24,7 @@ import {
   useRef,
   useState,
   type ComponentType,
+  type ReactNode,
   FC,
 } from 'react';
 import { isNil } from 'lodash-es';
@@ -55,6 +56,17 @@ const RESIZABLE_MIN_HEIGHT = MODAL_HEADER_HEIGHT + MODAL_MIN_CONTENT_HEIGHT;
 const RESIZABLE_MIN_WIDTH = '380px';
 const RESIZABLE_MAX_HEIGHT = '100vh';
 const RESIZABLE_MAX_WIDTH = '100vw';
+
+// Module scope keeps the component identity across renders; defining it inside
+// the modal would remount the title on every render.
+const ModalTitle = ({
+  draggable,
+  title,
+}: {
+  draggable?: boolean;
+  title: ReactNode;
+}) =>
+  draggable ? <div className="draggable-trigger">{title}</div> : <>{title}</>;
 
 export const BaseModal = (props: AntdModalProps) => (
   // Removes mask animation. Fixed in 4.6.0.
@@ -387,9 +399,6 @@ const CustomModal = ({
     [hideFooter, resizableConfig],
   );
 
-  const ModalTitle = () =>
-    draggable ? <div className="draggable-trigger">{title}</div> : <>{title}</>;
-
   return (
     <StyledModal
       centered={!!centered}
@@ -399,7 +408,7 @@ const CustomModal = ({
       maxWidth={maxWidth}
       responsive={responsive}
       open={show}
-      title={<ModalTitle />}
+      title={<ModalTitle draggable={draggable} title={title} />}
       closeIcon={
         <Icons.CloseOutlined
           iconColor={theme.colorText}
