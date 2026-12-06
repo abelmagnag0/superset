@@ -102,11 +102,11 @@ export default function AddDataset() {
     }
   }, [id]);
 
-  const HeaderComponent = () => (
+  const renderHeader = () => (
     <Header setDataset={setDataset} title={dataset?.table_name} />
   );
 
-  const LeftPanelComponent = () => (
+  const renderLeftPanel = () => (
     <LeftPanel
       setDataset={setDataset}
       dataset={dataset}
@@ -114,9 +114,9 @@ export default function AddDataset() {
     />
   );
 
-  const EditPageComponent = () => <EditPage id={id} />;
+  const renderEditPage = () => <EditPage id={id} />;
 
-  const DatasetPanelComponent = () => (
+  const renderDatasetPanel = () => (
     <DatasetPanel
       tableName={dataset?.table_name}
       dbId={dataset?.db?.id}
@@ -128,7 +128,7 @@ export default function AddDataset() {
     />
   );
 
-  const FooterComponent = () => (
+  const renderFooter = () => (
     <Footer
       url={prevUrl}
       datasetObject={dataset}
